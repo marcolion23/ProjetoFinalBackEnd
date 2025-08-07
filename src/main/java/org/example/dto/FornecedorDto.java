@@ -5,7 +5,6 @@ public class FornecedorDto {
     private Long forId;
     private String forNomeFantasia;
     private String forCnpj;
-    private String forRazaoSocial;
 
     //endereco
     private String endRua;
@@ -24,7 +23,6 @@ public class FornecedorDto {
     }
 
     //getters e setter
-
     public Long getForId() {
         return forId;
     }
@@ -47,14 +45,6 @@ public class FornecedorDto {
 
     public void setForCnpj(String forCnpj) {
         this.forCnpj = forCnpj;
-    }
-
-    public String getForRazaoSocial() {
-        return forRazaoSocial;
-    }
-
-    public void setForRazaoSocial(String forRazaoSocial) {
-        this.forRazaoSocial = forRazaoSocial;
     }
 
     public String getEndRua() {

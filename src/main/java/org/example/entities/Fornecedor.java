@@ -49,11 +49,10 @@ public class Fornecedor implements Serializable {
     public Fornecedor() {
     }
 
-    public Fornecedor(Long forId, String forNomeFantasia, String forCnpj, String forRazaoSocial) {
+    public Fornecedor(Long forId, String forNomeFantasia, String forCnpj) {
         this.forId = forId;
         this.forNomeFantasia = forNomeFantasia;
         this.forCnpj = forCnpj;
-        this.forRazaoSocial = forRazaoSocial;
     }
 
     public Long getForId() {
@@ -102,13 +101,5 @@ public class Fornecedor implements Serializable {
 
     public void setForCnpj(String forCnpj) {
         this.forCnpj = forCnpj;
-    }
-
-    public String getForRazaoSocial() {
-        return forRazaoSocial;
-    }
-
-    public void setForRazaoSocial(String forRazaoSocial) {
-        this.forRazaoSocial = forRazaoSocial;
     }
 }
