@@ -3,26 +3,24 @@ package org.example.dto;
 public class FornecedorDto {
 
     private Long forId;
-    private String forNomeFantasia;
+    private String forNome;
     private String forCnpj;
 
-    //endereco
-    private String endRua;
-    private String endNumero;
-    private String endBairro;
-    private String endCidade;
-    private String endCep;
-    private String endEstado;
+    // Endereço
+    private String forRua;
+    private String forNumero;
+    private String forBairro;
+    private String forCidade;
+    private String forCep;
+    private String forEstado;
 
-    //contato
-    private String conCelular;
-    private String conEmail;
+    // Contato
+    private String forCelular;
+    private String forEmail;
 
-    //construtor
     public FornecedorDto() {
     }
 
-    //getters e setter
     public Long getForId() {
         return forId;
     }
@@ -31,12 +29,12 @@ public class FornecedorDto {
         this.forId = forId;
     }
 
-    public String getForNomeFantasia() {
-        return forNomeFantasia;
+    public String getForNome() {
+        return forNome;
     }
 
-    public void setForNomeFantasia(String forNomeFantasia) {
-        this.forNomeFantasia = forNomeFantasia;
+    public void setForNome(String forNome) {
+        this.forNome = forNome;
     }
 
     public String getForCnpj() {
@@ -47,67 +45,67 @@ public class FornecedorDto {
         this.forCnpj = forCnpj;
     }
 
-    public String getEndRua() {
-        return endRua;
+    public String getForRua() {
+        return forRua;
     }
 
-    public void setEndRua(String endRua) {
-        this.endRua = endRua;
+    public void setForRua(String forRua) {
+        this.forRua = forRua;
     }
 
-    public String getEndNumero() {
-        return endNumero;
+    public String getForNumero() {
+        return forNumero;
     }
 
-    public void setEndNumero(String endNumero) {
-        this.endNumero = endNumero;
+    public void setForNumero(String forNumero) {
+        this.forNumero = forNumero;
     }
 
-    public String getEndBairro() {
-        return endBairro;
+    public String getForBairro() {
+        return forBairro;
     }
 
-    public void setEndBairro(String endBairro) {
-        this.endBairro = endBairro;
+    public void setForBairro(String forBairro) {
+        this.forBairro = forBairro;
     }
 
-    public String getEndCidade() {
-        return endCidade;
+    public String getForCidade() {
+        return forCidade;
     }
 
-    public void setEndCidade(String endCidade) {
-        this.endCidade = endCidade;
+    public void setForCidade(String forCidade) {
+        this.forCidade = forCidade;
     }
 
-    public String getEndCep() {
-        return endCep;
+    public String getForCep() {
+        return forCep;
     }
 
-    public void setEndCep(String endCep) {
-        this.endCep = endCep;
+    public void setForCep(String forCep) {
+        this.forCep = forCep;
     }
 
-    public String getEndEstado() {
-        return endEstado;
+    public String getForEstado() {
+        return forEstado;
     }
 
-    public void setEndEstado(String endEstado) {
-        this.endEstado = endEstado;
+    public void setForEstado(String forEstado) {
+        this.forEstado = forEstado;
     }
 
-    public String getConCelular() {
-        return conCelular;
+    public String getForCelular() {
+        return forCelular;
     }
 
-    public void setConCelular(String conCelular) {
-        this.conCelular = conCelular;
+    public void setForCelular(String forCelular) {
+        this.forCelular = forCelular;
     }
 
-    public String getConEmail() {
-        return conEmail;
+    public String getForEmail() {
+        return forEmail;
     }
 
-    public void setConEmail(String conEmail) {
-        this.conEmail = conEmail;
+    public void setForEmail(String forEmail) {
+        this.forEmail = forEmail;
     }
 }

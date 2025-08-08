@@ -50,22 +50,22 @@ public class FornecedorService {
             Fornecedor entity = findById(id);
 
             // Atualiza os dados do fornecedor
-            entity.setForNomeFantasia(objDto.getForNomeFantasia());
+            entity.setNome(objDto.getForNome());
             entity.setForCnpj(objDto.getForCnpj());
 
             // Atualiza os dados do endereço (assumindo apenas um)
             Endereco endereco = entity.getEnderecos().get(0);
-            endereco.setEndRua(objDto.getEndRua());
-            endereco.setEndNumero(objDto.getEndNumero());
-            endereco.setEndBairro(objDto.getEndBairro());
-            endereco.setEndCidade(objDto.getEndCidade());
-            endereco.setEndCep(objDto.getEndCep());
-            endereco.setEndEstado(objDto.getEndEstado());
+            endereco.setEndRua(objDto.getForRua());
+            endereco.setEndNumero(objDto.getForNumero());
+            endereco.setEndBairro(objDto.getForBairro());
+            endereco.setEndCidade(objDto.getForCidade());
+            endereco.setEndCep(objDto.getForCep());
+            endereco.setEndEstado(objDto.getForEstado());
 
             // Atualiza os dados do contato (assumindo apenas um)
             Contato contato = entity.getContatos().get(0);
-            contato.setConCelular(objDto.getConCelular());
-            contato.setConEmail(objDto.getConEmail());
+            contato.setConCelular(objDto.getForCelular());
+            contato.setConEmail(objDto.getForEmail());
 
             repository.save(entity);
             return entity;
@@ -85,26 +85,26 @@ public class FornecedorService {
     public Fornecedor fromDTO(FornecedorDto objDto) {
         Fornecedor fornec = new Fornecedor(
                 null,
-                objDto.getForNomeFantasia(),
+                objDto.getForNome(),
                 objDto.getForCnpj()
         );
 
         Endereco ender = new Endereco(
                 null,
                 fornec,
-                objDto.getEndRua(),
-                objDto.getEndNumero(),
-                objDto.getEndBairro(),
-                objDto.getEndCidade(),
-                objDto.getEndCep(),
-                objDto.getEndEstado()
+                objDto.getForRua(),
+                objDto.getForNumero(),
+                objDto.getForBairro(),
+                objDto.getForCidade(),
+                objDto.getForCep(),
+                objDto.getForEstado()
         );
 
         Contato contato = new Contato(
                 null,
-                objDto.getConCelular(),
+                objDto.getForCelular(),
                 fornec,
-                objDto.getConEmail()
+                objDto.getForEmail()
         );
 
         fornec.getEnderecos().add(ender);
@@ -116,20 +116,20 @@ public class FornecedorService {
     public FornecedorDto toNewDto(Fornecedor obj) {
         FornecedorDto dto = new FornecedorDto();
         dto.setForId(obj.getForId());
-        dto.setForNomeFantasia(obj.getForNomeFantasia());
+        dto.setForNome(obj.getNome());
         dto.setForCnpj(obj.getForCnpj());
 
         Endereco endereco = obj.getEnderecos().get(0);
-        dto.setEndRua(endereco.getEndRua());
-        dto.setEndNumero(endereco.getEndNumero());
-        dto.setEndBairro(endereco.getEndBairro());
-        dto.setEndCidade(endereco.getEndCidade());
-        dto.setEndCep(endereco.getEndCep());
-        dto.setEndEstado(endereco.getEndEstado());
+        dto.setForRua(endereco.getEndRua());
+        dto.setForNumero(endereco.getEndNumero());
+        dto.setForBairro(endereco.getEndBairro());
+        dto.setForCidade(endereco.getEndCidade());
+        dto.setForCep(endereco.getEndCep());
+        dto.setForEstado(endereco.getEndEstado());
 
         Contato contato = obj.getContatos().get(0);
-        dto.setConCelular(contato.getConCelular());
-        dto.setConEmail(contato.getConEmail());
+        dto.setForCelular(contato.getConCelular());
+        dto.setForEmail(contato.getConEmail());
 
         return dto;
     }

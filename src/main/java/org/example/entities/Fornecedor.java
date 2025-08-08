@@ -1,6 +1,5 @@
 package org.example.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import org.hibernate.validator.constraints.br.CNPJ;
 
 import javax.persistence.*;
@@ -20,7 +19,6 @@ public class Fornecedor implements Serializable {
 
     // Relacionamento com Produto
     @OneToMany(mappedBy = "fornecedor", cascade = CascadeType.ALL)
-    @JsonManagedReference  // controla o lado "pai" da relação
     private List<Produto> produtos = new ArrayList<>();
 
     // Relacionamento com Endereço
@@ -31,29 +29,23 @@ public class Fornecedor implements Serializable {
     @OneToMany(mappedBy = "conFornecedor", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Contato> contatos = new ArrayList<>();
 
-    @NotBlank(message = "Nome Fantasia é obrigatório")
+    @NotBlank(message = "Nome é obrigatório")
     @Size(max = 100, message = "Nome deve ter no máximo 100 caracteres")
-    @Column(name = "FOR_NOME_FANTASIA", nullable = false, length = 100)
-    private String forNomeFantasia;
+    @Column(name = "FOR_NOME", nullable = false, length = 100)
+    private String nome;
 
     @NotBlank(message = "CNPJ é obrigatório")
     @CNPJ(message = "CNPJ inválido")
     @Column(name = "FOR_CNPJ", nullable = false, unique = true, length = 20)
     private String forCnpj;
 
-    @NotBlank(message = "Razão social é obrigatório")
-    @Size(max = 100, message = "Razão social deve ter no máximo 100 caracteres")
-    @Column(name = "FOR_RAZAO_SOCIAL", nullable = false, length = 100)
-    private String forRazaoSocial;
-
     public Fornecedor() {
     }
 
-    public Fornecedor(Long forId, String forNomeFantasia, String forCnpj) {
+    public Fornecedor(Long forId, String nome, String forCnpj) {
         this.forId = forId;
-        this.forNomeFantasia = forNomeFantasia;
-        this.forCnpj = forCnpj;
-    }
+        this.nome = nome;
+        this.forCnpj = forCnpj;    }
 
     public Long getForId() {
         return forId;
@@ -87,12 +79,12 @@ public class Fornecedor implements Serializable {
         this.contatos = contatos;
     }
 
-    public String getForNomeFantasia() {
-        return forNomeFantasia;
+    public String getNome() {
+        return nome;
     }
 
-    public void setForNomeFantasia(String forNomeFantasia) {
-        this.forNomeFantasia = forNomeFantasia;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public String getForCnpj() {
