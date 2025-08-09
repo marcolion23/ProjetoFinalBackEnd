@@ -49,7 +49,7 @@ public class ProdutoService {
     public Produto insert( Long forId,Produto obj) {
         Fornecedor fornecedor = fornecedorRepository.findById(forId)
                 .orElseThrow(() -> new RuntimeException("Fornecedor não encontrado com ID: "+forId));
-        obj.setFornecedor(fornecedor);
+        obj.setForId(fornecedor);
         return repository.save(obj);
     }
     public boolean update(Long id, Produto obj) {

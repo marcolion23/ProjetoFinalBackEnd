@@ -39,23 +39,12 @@
             <version>4.8.3</version>
         </dependency>
 
+        <!-- Byte Buddy (Versão compatível com Mockito 4.6.1) -->
         <dependency>
             <groupId>net.bytebuddy</groupId>
             <artifactId>byte-buddy</artifactId>
-            <version>1.14.0</version> <!-- Use a versão compatível com Mockito 4.6.1 -->
+            <version>1.12.8</version> <!-- Versão compatível com o Mockito 4.6.1 -->
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>net.bytebuddy</groupId>
-            <artifactId>byte-buddy-agent</artifactId>
-            <version>1.14.0</version> <!-- Use a versão compatível com Mockito 4.6.1 -->
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>net.bytebuddy</groupId>
-            <artifactId>byte-buddy</artifactId>
-            <version>1.12.8</version> <!-- versão compatível com Hibernate 5.6.9 -->
         </dependency>
 
         <!-- Spring Boot Starter Web -->
@@ -91,14 +80,7 @@
             <version>6.2.5.Final</version>
         </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-
-        <!-- Spring Boot Starter Test -->
+        <!-- Spring Boot Starter Test (Inclui JUnit e Mockito) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -111,12 +93,24 @@
             </exclusions>
         </dependency>
 
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>1.12.22</version> <!-- ou outra versão compatível -->
+        </dependency>
+
         <!-- Mockito Core -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <version>4.6.1</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-ui</artifactId>
+            <version>1.6.15</version>
         </dependency>
     </dependencies>
 

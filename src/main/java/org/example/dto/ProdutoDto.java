@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 public class ProdutoDto {
 
     private Long proId;
-
     private String proNome;
     private String proDescricao;
     private BigDecimal proPrecoCusto;
@@ -15,11 +14,11 @@ public class ProdutoDto {
     private String proCategoria;
     private String proCodigoBarras;
     private String proMarca;
+    private String proMarcaPersonalizada;
     private LocalDateTime proDataCadastro;
     private Long forId;
-
-    public ProdutoDto() {
-    }
+    private String proPrecoCustoFormatado;
+    private String proPrecoVendaFormatado;
 
     public Long getProId() {
         return proId;
@@ -93,6 +92,14 @@ public class ProdutoDto {
         this.proMarca = proMarca;
     }
 
+    public String getProMarcaPersonalizada() {
+        return proMarcaPersonalizada;
+    }
+
+    public void setProMarcaPersonalizada(String proMarcaPersonalizada) {
+        this.proMarcaPersonalizada = proMarcaPersonalizada;
+    }
+
     public LocalDateTime getProDataCadastro() {
         return proDataCadastro;
     }
@@ -107,5 +114,21 @@ public class ProdutoDto {
 
     public void setForId(Long forId) {
         this.forId = forId;
+    }
+
+    public String getProPrecoCustoFormatado() {
+        return proPrecoCustoFormatado;
+    }
+
+    public void setProPrecoCustoFormatado(String proPrecoCustoFormatado) {
+        this.proPrecoCustoFormatado = proPrecoCustoFormatado;
+    }
+
+    public String getProPrecoVendaFormatado() {
+        return proPrecoVendaFormatado;
+    }
+
+    public void setProPrecoVendaFormatado(String proPrecoVendaFormatado) {
+        this.proPrecoVendaFormatado = proPrecoVendaFormatado;
     }
 }

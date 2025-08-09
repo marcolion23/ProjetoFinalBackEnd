@@ -3,20 +3,23 @@ package org.example.dto;
 public class FornecedorDto {
 
     private Long forId;
-    private String forNome;
-    private String forCnpj;
-
-    // Endereço
-    private String forRua;
-    private String forNumero;
-    private String forBairro;
-    private String forCidade;
-    private String forCep;
-    private String forEstado;
-
-    // Contato
-    private String forCelular;
-    private String forEmail;
+    private String nome;
+    private String cnpj;
+    private String telefone;
+    private String email;
+    private String rua;
+    private Integer numero;
+    private String bairro;
+    private String cidade;
+    private String estado;
+    private String cep;
+    private String contatoPrincipal;
+    private String telefoneContato;
+    private String observacoes;
+    private Boolean status;
+    private String forDescricao;
+    private String outraCidade;
+    private String complemento;
 
     public FornecedorDto() {
     }
@@ -29,83 +32,139 @@ public class FornecedorDto {
         this.forId = forId;
     }
 
-    public String getForNome() {
-        return forNome;
+    public String getNome() {
+        return nome;
     }
 
-    public void setForNome(String forNome) {
-        this.forNome = forNome;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
-    public String getForCnpj() {
-        return forCnpj;
+    public String getCnpj() {
+        return cnpj;
     }
 
-    public void setForCnpj(String forCnpj) {
-        this.forCnpj = forCnpj;
+    public void setCnpj(String cnpj) {
+        this.cnpj = cnpj;
     }
 
-    public String getForRua() {
-        return forRua;
+    public String getTelefone() {
+        return telefone;
     }
 
-    public void setForRua(String forRua) {
-        this.forRua = forRua;
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
     }
 
-    public String getForNumero() {
-        return forNumero;
+    public String getEmail() {
+        return email;
     }
 
-    public void setForNumero(String forNumero) {
-        this.forNumero = forNumero;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public String getForBairro() {
-        return forBairro;
+    public String getRua() {
+        return rua;
     }
 
-    public void setForBairro(String forBairro) {
-        this.forBairro = forBairro;
+    public void setRua(String rua) {
+        this.rua = rua;
     }
 
-    public String getForCidade() {
-        return forCidade;
+    public Integer getNumero() {
+        return numero;
     }
 
-    public void setForCidade(String forCidade) {
-        this.forCidade = forCidade;
+    public void setNumero(Integer numero) {
+        this.numero = numero;
     }
 
-    public String getForCep() {
-        return forCep;
+    public String getBairro() {
+        return bairro;
     }
 
-    public void setForCep(String forCep) {
-        this.forCep = forCep;
+    public void setBairro(String bairro) {
+        this.bairro = bairro;
     }
 
-    public String getForEstado() {
-        return forEstado;
+    public String getCidade() {
+        return cidade;
     }
 
-    public void setForEstado(String forEstado) {
-        this.forEstado = forEstado;
+    public void setCidade(String cidade) {
+        this.cidade = cidade;
     }
 
-    public String getForCelular() {
-        return forCelular;
+    public String getEstado() {
+        return estado;
     }
 
-    public void setForCelular(String forCelular) {
-        this.forCelular = forCelular;
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
-    public String getForEmail() {
-        return forEmail;
+    public String getCep() {
+        return cep;
     }
 
-    public void setForEmail(String forEmail) {
-        this.forEmail = forEmail;
+    public void setCep(String cep) {
+        this.cep = cep;
+    }
+
+    public String getContatoPrincipal() {
+        return contatoPrincipal;
+    }
+
+    public void setContatoPrincipal(String contatoPrincipal) {
+        this.contatoPrincipal = contatoPrincipal;
+    }
+
+    public String getTelefoneContato() {
+        return telefoneContato;
+    }
+
+    public void setTelefoneContato(String telefoneContato) {
+        this.telefoneContato = telefoneContato;
+    }
+
+    public String getObservacoes() {
+        return observacoes;
+    }
+
+    public void setObservacoes(String observacoes) {
+        this.observacoes = observacoes;
+    }
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
+    }
+
+    public String getForDescricao() {
+        return forDescricao;
+    }
+
+    public void setForDescricao(String forDescricao) {
+        this.forDescricao = forDescricao;
+    }
+
+    public String getOutraCidade() {
+        return outraCidade;
+    }
+
+    public void setOutraCidade(String outraCidade) {
+        this.outraCidade = outraCidade;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
     }
 }

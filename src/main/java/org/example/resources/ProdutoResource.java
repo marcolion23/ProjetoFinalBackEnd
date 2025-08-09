@@ -45,7 +45,7 @@ public class ProdutoResource {
 
     @PostMapping(consumes = "application/json", produces = "application/json")
     public ResponseEntity<Produto> insert(@RequestBody Produto produto) {
-        Long forId = produto.getFornecedor().getForId();
+        Long forId = produto.getForId().getForId();
         Produto newProduct = produtoService.insert(forId, produto);
         return ResponseEntity.status(HttpStatus.CREATED).body(newProduct);
     }

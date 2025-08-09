@@ -71,14 +71,13 @@ class ClienteServiceTest {
         ClienteDto dto = new ClienteDto();
         dto.setCliNome("Carlos");
         dto.setCliCpf("12345678900");
-        dto.setEndRua("Rua B");
-        dto.setEndNumero("456");
-        dto.setEndCidade("Cidade X");
-        dto.setEndCep("99999-000");
-        dto.setEndEstado("SP");
-        dto.setConCelular("98888-0000");
-        dto.setConTelefoneComercial("3131-3131");
-        dto.setConEmail("carlos@email.com");
+        dto.setCliRua("Rua B");
+        dto.setCliNumero("456");
+        dto.setCliCidade("Cidade X");
+        dto.setCliCep("99999-000");
+        dto.setCliEstado("SP");
+        dto.setCliTelefone("98888-0000");
+        dto.setCliEmail("carlos@email.com");
 
         Cliente convertido = clienteService.fromDTO(dto);
 
@@ -92,8 +91,8 @@ class ClienteServiceTest {
         ClienteDto dto = clienteService.toNewDto(cliente);
 
         assertEquals("Maria Silva", dto.getCliNome());
-        assertEquals("Rua A", dto.getEndRua());
-        assertEquals("99999-9999", dto.getConCelular());
+        assertEquals("Rua A", dto.getCliRua());
+        assertEquals("99999-9999", dto.getCliTelefone());
     }
 
     @Test
@@ -120,14 +119,13 @@ class ClienteServiceTest {
         ClienteDto dto = new ClienteDto();
         dto.setCliNome("Carlos Silva");
         dto.setCliCpf("98765432100");
-        dto.setEndRua("Rua Nova");
-        dto.setEndNumero("999");
-        dto.setEndCidade("Cidade Nova");
-        dto.setEndCep("00000-000");
-        dto.setEndEstado("RJ");
-        dto.setConCelular("90000-0000");
-        dto.setConTelefoneComercial("5555-5555");
-        dto.setConEmail("carlos@novo.com");
+        dto.setCliRua("Rua Nova");
+        dto.setCliNumero("999");
+        dto.setCliCidade("Cidade Nova");
+        dto.setCliCep("00000-000");
+        dto.setCliEstado("RJ");
+        dto.setCliTelefone("90000-0000");
+        dto.setCliEmail("carlos@novo.com");
 
         when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
         when(clienteRepository.save(any(Cliente.class))).thenReturn(cliente);

@@ -2,135 +2,97 @@ package org.example.service;
 
 import org.example.dto.FornecedorDto;
 import org.example.entities.Fornecedor;
-import org.example.entities.Contato;
-import org.example.entities.Endereco;
 import org.example.repositories.FornecedorRepository;
-import org.example.repositories.EnderecoRepository;
-import org.example.service.exeption.ResourceNotFoundException;
-import org.example.services.exeptions.ValueBigForAtributeException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class FornecedorService {
 
     @Autowired
-    private FornecedorRepository repository;
+    private FornecedorRepository fornecedorRepository;
 
-    @Autowired
-    private EnderecoRepository enderecoRepository;
-
-    public List<Fornecedor> findAll() {
-        return repository.findAll();
+    // CREATE ou UPDATE
+    public FornecedorDto salvar(FornecedorDto dto) {
+        Fornecedor fornecedor = toEntity(dto);
+        fornecedor = fornecedorRepository.save(fornecedor);
+        return toDto(fornecedor);
     }
 
-    public Fornecedor findById(Long id) {
-        Optional<Fornecedor> obj = repository.findById(id);
-        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
+    // READ - listar todos
+    public List<FornecedorDto> listarTodos() {
+        return fornecedorRepository.findAll()
+                .stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
     }
 
-    public Fornecedor insert(Fornecedor obj) {
-        try {
-            obj.setForId(null);
-            obj = repository.save(obj);
-            enderecoRepository.saveAll(obj.getEnderecos());
-            return obj;
-        } catch (DataIntegrityViolationException e) {
-            throw new ValueBigForAtributeException(e.getMessage());
+    // READ - buscar por ID
+    public FornecedorDto buscarPorId(Long id) {
+        Fornecedor fornecedor = fornecedorRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Fornecedor não encontrado com ID: " + id));
+        return toDto(fornecedor);
+    }
+
+    // DELETE
+    public void deletar(Long id) {
+        if (!fornecedorRepository.existsById(id)) {
+            throw new EntityNotFoundException("Fornecedor não encontrado com ID: " + id);
         }
+        fornecedorRepository.deleteById(id);
     }
 
-    public Fornecedor update(Long id, FornecedorDto objDto) {
-        try {
-            Fornecedor entity = findById(id);
+    // ============================
+    // Conversões DTO ↔ Entity
+    // ============================
 
-            // Atualiza os dados do fornecedor
-            entity.setNome(objDto.getForNome());
-            entity.setForCnpj(objDto.getForCnpj());
-
-            // Atualiza os dados do endereço (assumindo apenas um)
-            Endereco endereco = entity.getEnderecos().get(0);
-            endereco.setEndRua(objDto.getForRua());
-            endereco.setEndNumero(objDto.getForNumero());
-            endereco.setEndBairro(objDto.getForBairro());
-            endereco.setEndCidade(objDto.getForCidade());
-            endereco.setEndCep(objDto.getForCep());
-            endereco.setEndEstado(objDto.getForEstado());
-
-            // Atualiza os dados do contato (assumindo apenas um)
-            Contato contato = entity.getContatos().get(0);
-            contato.setConCelular(objDto.getForCelular());
-            contato.setConEmail(objDto.getForEmail());
-
-            repository.save(entity);
-            return entity;
-        } catch (DataIntegrityViolationException e) {
-            throw new ValueBigForAtributeException(e.getMessage());
-        }
-    }
-
-    public void deleteFornecedor(Long id) {
-        try {
-            repository.deleteById(id);
-        } catch (EmptyResultDataAccessException e) {
-            throw new ResourceNotFoundException(id);
-        }
-    }
-
-    public Fornecedor fromDTO(FornecedorDto objDto) {
-        Fornecedor fornec = new Fornecedor(
-                null,
-                objDto.getForNome(),
-                objDto.getForCnpj()
-        );
-
-        Endereco ender = new Endereco(
-                null,
-                fornec,
-                objDto.getForRua(),
-                objDto.getForNumero(),
-                objDto.getForBairro(),
-                objDto.getForCidade(),
-                objDto.getForCep(),
-                objDto.getForEstado()
-        );
-
-        Contato contato = new Contato(
-                null,
-                objDto.getForCelular(),
-                fornec,
-                objDto.getForEmail()
-        );
-
-        fornec.getEnderecos().add(ender);
-        fornec.getContatos().add(contato);
-
-        return fornec;
-    }
-
-    public FornecedorDto toNewDto(Fornecedor obj) {
+    private FornecedorDto toDto(Fornecedor fornecedor) {
         FornecedorDto dto = new FornecedorDto();
-        dto.setForId(obj.getForId());
-        dto.setForNome(obj.getNome());
-        dto.setForCnpj(obj.getForCnpj());
-
-        Endereco endereco = obj.getEnderecos().get(0);
-        dto.setForRua(endereco.getEndRua());
-        dto.setForNumero(endereco.getEndNumero());
-        dto.setForBairro(endereco.getEndBairro());
-        dto.setForCidade(endereco.getEndCidade());
-        dto.setForCep(endereco.getEndCep());
-        dto.setForEstado(endereco.getEndEstado());
-
-        Contato contato = obj.getContatos().get(0);
-        dto.setForCelular(contato.getConCelular());
-        dto.setForEmail(contato.getConEmail());
-
+        dto.setForId(fornecedor.getForId());
+        dto.setNome(fornecedor.getNome());
+        dto.setCnpj(fornecedor.getCnpj());
+        dto.setTelefone(fornecedor.getTelefone());
+        dto.setEmail(fornecedor.getEmail());
+        dto.setRua(fornecedor.getRua());
+        dto.setNumero(fornecedor.getNumero());
+        dto.setBairro(fornecedor.getBairro());
+        dto.setCidade(fornecedor.getCidade());
+        dto.setEstado(fornecedor.getEstado());
+        dto.setCep(fornecedor.getCep());
+        dto.setContatoPrincipal(fornecedor.getContatoPrincipal());
+        dto.setTelefoneContato(fornecedor.getTelefoneContato());
+        dto.setObservacoes(fornecedor.getObservacoes());
+        dto.setStatus(fornecedor.getStatus());
+        dto.setForDescricao(fornecedor.getForDescricao());
+        dto.setOutraCidade(fornecedor.getOutraCidade());
+        dto.setComplemento(fornecedor.getComplemento());
         return dto;
+    }
+
+    private Fornecedor toEntity(FornecedorDto dto) {
+        Fornecedor fornecedor = new Fornecedor();
+        fornecedor.setForId(dto.getForId());
+        fornecedor.setNome(dto.getNome());
+        fornecedor.setCnpj(dto.getCnpj());
+        fornecedor.setTelefone(dto.getTelefone());
+        fornecedor.setEmail(dto.getEmail());
+        fornecedor.setRua(dto.getRua());
+        fornecedor.setNumero(dto.getNumero());
+        fornecedor.setBairro(dto.getBairro());
+        fornecedor.setCidade(dto.getCidade());
+        fornecedor.setEstado(dto.getEstado());
+        fornecedor.setCep(dto.getCep());
+        fornecedor.setContatoPrincipal(dto.getContatoPrincipal());
+        fornecedor.setTelefoneContato(dto.getTelefoneContato());
+        fornecedor.setObservacoes(dto.getObservacoes());
+        fornecedor.setStatus(dto.getStatus());
+        fornecedor.setForDescricao(dto.getForDescricao());
+        fornecedor.setOutraCidade(dto.getOutraCidade());
+        fornecedor.setComplemento(dto.getComplemento());
+        return fornecedor;
     }
 }

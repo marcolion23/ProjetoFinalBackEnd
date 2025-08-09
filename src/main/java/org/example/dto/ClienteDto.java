@@ -2,31 +2,55 @@ package org.example.dto;
 
 import org.hibernate.validator.constraints.br.CPF;
 
+import javax.validation.constraints.*;
 import java.time.LocalDate;
 
 public class ClienteDto {
 
     // cliente
     private Long cliId;
+
+    @NotBlank(message = "Nome é obrigatório")
     private String cliNome;
-    @CPF
+
+    @CPF(message = "CPF inválido")
+    @NotBlank(message = "CPF é obrigatório")
     private String cliCpf;
-    private LocalDate cliDataNascimento; // novo campo
 
-    // endereco
-    private String endRua;
-    private String endNumero;
-    private String endBairro;
-    private String endCidade;
-    private String endCep;
-    private String endEstado;
-
+    @Email(message = "Email inválido")
+    private String cliEmail;
     // contato
-    private String conCelular;
-    private String conEmail;
+    @NotBlank(message = "Celular é obrigatório")
+    private String cliTelefone;
 
-    public ClienteDto() {
-    }
+    @NotNull(message = "Data de nascimento é obrigatória")
+    private LocalDate cliDataNascimento;
+
+    // endereço
+    @NotBlank(message = "Rua é obrigatória")
+    private String cliRua;
+
+    @NotBlank(message = "Número é obrigatório")
+    private String cliNumero;
+
+    @NotBlank(message = "Bairro é obrigatório")
+    private String cliBairro;
+
+    @NotBlank(message = "Cidade é obrigatória")
+    private String cliCidade;
+
+
+
+    @NotBlank(message = "Estado é obrigatório")
+    private String cliEstado;
+
+    @NotBlank(message = "CEP é obrigatório")
+    private String cliCep;
+
+
+
+    @NotBlank(message = "Data Cadastro é obrigatorio")
+    private String cliDataCadastro;
 
     public Long getCliId() {
         return cliId;
@@ -60,67 +84,75 @@ public class ClienteDto {
         this.cliDataNascimento = cliDataNascimento;
     }
 
-    public String getEndRua() {
-        return endRua;
+    public String getCliRua() {
+        return cliRua;
     }
 
-    public void setEndRua(String endRua) {
-        this.endRua = endRua;
+    public void setCliRua(String cliRua) {
+        this.cliRua = cliRua;
     }
 
-    public String getEndNumero() {
-        return endNumero;
+    public String getCliNumero() {
+        return cliNumero;
     }
 
-    public void setEndNumero(String endNumero) {
-        this.endNumero = endNumero;
+    public void setCliNumero(String cliNumero) {
+        this.cliNumero = cliNumero;
     }
 
-    public String getEndBairro() {
-        return endBairro;
+    public String getCliBairro() {
+        return cliBairro;
     }
 
-    public void setEndBairro(String endBairro) {
-        this.endBairro = endBairro;
+    public void setCliBairro(String cliBairro) {
+        this.cliBairro = cliBairro;
     }
 
-    public String getEndCidade() {
-        return endCidade;
+    public String getCliCidade() {
+        return cliCidade;
     }
 
-    public void setEndCidade(String endCidade) {
-        this.endCidade = endCidade;
+    public void setCliCidade(String cliCidade) {
+        this.cliCidade = cliCidade;
     }
 
-    public String getEndCep() {
-        return endCep;
+    public String getCliCep() {
+        return cliCep;
     }
 
-    public void setEndCep(String endCep) {
-        this.endCep = endCep;
+    public void setCliCep(String cliCep) {
+        this.cliCep = cliCep;
     }
 
-    public String getEndEstado() {
-        return endEstado;
+    public String getCliEstado() {
+        return cliEstado;
     }
 
-    public void setEndEstado(String endEstado) {
-        this.endEstado = endEstado;
+    public void setCliEstado(String cliEstado) {
+        this.cliEstado = cliEstado;
     }
 
-    public String getConCelular() {
-        return conCelular;
+    public String getCliTelefone() {
+        return cliTelefone;
     }
 
-    public void setConCelular(String conCelular) {
-        this.conCelular = conCelular;
+    public void setCliTelefone(String cliTelefone) {
+        this.cliTelefone = cliTelefone;
     }
 
-    public String getConEmail() {
-        return conEmail;
+    public String getCliEmail() {
+        return cliEmail;
     }
 
-    public void setConEmail(String conEmail) {
-        this.conEmail = conEmail;
+    public void setCliEmail(String cliEmail) {
+        this.cliEmail = cliEmail;
+    }
+
+    public String getCliDataCadastro() {
+        return cliDataCadastro;
+    }
+
+    public void setCliDataCadastro(String cliDataCadastro) {
+        this.cliDataCadastro = cliDataCadastro;
     }
 }

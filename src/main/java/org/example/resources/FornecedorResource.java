@@ -1,7 +1,6 @@
 package org.example.resources;
 
 import org.example.dto.FornecedorDto;
-import org.example.entities.Fornecedor;
 import org.example.service.FornecedorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -11,48 +10,52 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import javax.validation.Valid;
 import java.net.URI;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RestController
 @RequestMapping(value = "/fornecedores")
 public class FornecedorResource {
 
-
     @Autowired
     private FornecedorService service;
 
+    // Listar todos
     @GetMapping
     public ResponseEntity<List<FornecedorDto>> getAll() {
-        List<Fornecedor> list = service.findAll();
-        List<FornecedorDto> listDto = list.stream().map(obj -> service.toNewDto(obj)).collect(Collectors.toList());
+        List<FornecedorDto> listDto = service.listarTodos();
         return ResponseEntity.ok().body(listDto);
     }
 
+    // Buscar por ID
     @GetMapping("/{id}")
-    public ResponseEntity<Fornecedor> findById(@PathVariable Long id) {
-        Fornecedor obj = service.findById(id);
-        FornecedorDto dto = service.toNewDto(obj);
-        return ResponseEntity.ok().body(obj);
+    public ResponseEntity<FornecedorDto> findById(@PathVariable Long id) {
+        FornecedorDto dto = service.buscarPorId(id);
+        return ResponseEntity.ok().body(dto);
     }
 
+    // Criar novo fornecedor
     @PostMapping
-    public ResponseEntity<Void> insert(@Valid @RequestBody  FornecedorDto objDto) {
-        Fornecedor obj = service.fromDTO(objDto);
-        obj = service.insert(obj);
-        URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(obj.getForId()).toUri();
-        return ResponseEntity.created(uri).build();
+    public ResponseEntity<FornecedorDto> insert(@Valid @RequestBody FornecedorDto objDto) {
+        FornecedorDto fornecedorSalvo = service.salvar(objDto);
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(fornecedorSalvo.getForId())
+                .toUri();
+        return ResponseEntity.created(uri).body(fornecedorSalvo);
     }
 
-    @PutMapping(value = "/{id}")
-    public ResponseEntity<Void> update(@Valid @RequestBody FornecedorDto objDto, @PathVariable Long id) {
-        service.update(id, objDto);
-        return ResponseEntity.noContent().build();
+    // Atualizar fornecedor
+    @PutMapping("/{id}")
+    public ResponseEntity<FornecedorDto> update(@PathVariable Long id, @Valid @RequestBody FornecedorDto objDto) {
+        objDto.setForId(id); // garante que estamos atualizando o certo
+        FornecedorDto fornecedorAtualizado = service.salvar(objDto);
+        return ResponseEntity.ok().body(fornecedorAtualizado);
     }
 
+    // Deletar fornecedor
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCliente(@PathVariable Long id) {
-        service.deleteFornecedor(id);
+    public ResponseEntity<Void> deleteFornecedor(@PathVariable Long id) {
+        service.deletar(id);
         return ResponseEntity.noContent().build();
     }
 }

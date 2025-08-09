@@ -49,6 +49,11 @@ public class ClienteService {
         try {
             Cliente entity = findById(id);
 
+            // Validação simples para cidade "Outra Cidade"
+            if ("Outra Cidade".equalsIgnoreCase(objDto.getCliCidade()) && (objDto.getCliCidade() == null || objDto.getCliCidade().trim().isEmpty())) {
+                throw new IllegalArgumentException("Nome da outra cidade deve ser informado.");
+            }
+
             // Atualiza os dados do cliente
             entity.setCliNome(objDto.getCliNome());
             entity.setCliCpf(objDto.getCliCpf());
@@ -60,12 +65,12 @@ public class ClienteService {
             }
 
             Endereco endereco = entity.getEnderecos().get(0);
-            endereco.setEndRua(objDto.getEndRua());
-            endereco.setEndNumero(objDto.getEndNumero());
-            endereco.setEndBairro(objDto.getEndBairro());
-            endereco.setEndCidade(objDto.getEndCidade());
-            endereco.setEndCep(objDto.getEndCep());
-            endereco.setEndEstado(objDto.getEndEstado());
+            endereco.setEndRua(objDto.getCliRua());
+            endereco.setEndNumero(objDto.getCliNumero());
+            endereco.setEndBairro(objDto.getCliBairro());
+            endereco.setEndCidade(objDto.getCliCidade());
+            endereco.setEndCep(objDto.getCliCep());
+            endereco.setEndEstado(objDto.getCliEstado());
 
             // Atualiza o contato (assumindo que há apenas um)
             if (entity.getContatos().isEmpty()) {
@@ -73,8 +78,8 @@ public class ClienteService {
             }
 
             Contato contato = entity.getContatos().get(0);
-            contato.setConCelular(objDto.getConCelular());
-            contato.setConEmail(objDto.getConEmail());
+            contato.setConCelular(objDto.getCliTelefone());
+            contato.setConEmail(objDto.getCliEmail());
 
             // Salva as alterações
             repository.save(entity);
@@ -99,23 +104,22 @@ public class ClienteService {
                 objDto.getCliCpf(),
                 objDto.getCliDataNascimento()
         );
-
         Endereco endereco = new Endereco(
                 null,
                 cliente,
-                objDto.getEndRua(),
-                objDto.getEndNumero(),
-                objDto.getEndBairro(),
-                objDto.getEndCidade(),
-                objDto.getEndCep(),
-                objDto.getEndEstado()
+                objDto.getCliRua(),
+                objDto.getCliNumero(),
+                objDto.getCliBairro(),
+                objDto.getCliCidade(),
+                objDto.getCliCep(),
+                objDto.getCliEstado()
         );
 
         Contato contato = new Contato(
                 null,
                 cliente,
-                objDto.getConCelular(),
-                objDto.getConEmail()
+                objDto.getCliTelefone(),
+                objDto.getCliEmail()
         );
 
         cliente.getEnderecos().add(endereco);
@@ -136,19 +140,19 @@ public class ClienteService {
         // Atributos de endereço (assumindo que há pelo menos um)
         if (!obj.getEnderecos().isEmpty()) {
             Endereco endereco = obj.getEnderecos().get(0);
-            dto.setEndRua(endereco.getEndRua());
-            dto.setEndNumero(endereco.getEndNumero());
-            dto.setEndBairro(endereco.getEndBairro());
-            dto.setEndCidade(endereco.getEndCidade());
-            dto.setEndCep(endereco.getEndCep());
-            dto.setEndEstado(endereco.getEndEstado());
+            dto.setCliRua(endereco.getEndRua());
+            dto.setCliNumero(endereco.getEndNumero());
+            dto.setCliBairro(endereco.getEndBairro());
+            dto.setCliCidade(endereco.getEndCidade());
+            dto.setCliCep(endereco.getEndCep());
+            dto.setCliEstado(endereco.getEndEstado());
         }
 
         // Atributos de contato (assumindo que há pelo menos um)
         if (!obj.getContatos().isEmpty()) {
             Contato contato = obj.getContatos().get(0);
-            dto.setConCelular(contato.getConCelular());
-            dto.setConEmail(contato.getConEmail());
+            dto.setCliTelefone(contato.getConCelular());
+            dto.setCliEmail(contato.getConEmail());
         }
         return dto;
     }
