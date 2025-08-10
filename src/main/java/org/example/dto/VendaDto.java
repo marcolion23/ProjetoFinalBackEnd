@@ -1,92 +1,94 @@
 package org.example.dto;
 
-import java.util.List;
-
 import javax.validation.constraints.Digits;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class VendaDto {
 
-    private Long vendaId;
-
-    @NotBlank
-    private String vendaCodigo;
-
-    private LocalDateTime vendaData;
+    private Long id;
 
     @NotNull
-    private Long cliId;
+    private Long clienteId;
+    private String clienteNome;
 
-    @NotNull
-    private Long fpgId;
+    private Long produtoId;
+    private String produtoNome;
+    private Integer quantidade;
 
     @NotNull
     @Digits(integer = 10, fraction = 2)
-    private BigDecimal vendaValorTotal;
+    private BigDecimal valorTotal;
 
-    @NotEmpty
-    private List<CompraDto> compras;
+    private LocalDateTime dataVenda;
+
+    private String tipoPagamento;
 
     public VendaDto() {
     }
 
-    public Long getVendaId() {
-        return vendaId;
+    // Getters e Setters
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setVendaId(Long vendaId) {
-        this.vendaId = vendaId;
+    public Long getClienteId() {
+        return clienteId;
+    }
+    public void setClienteId(Long clienteId) {
+        this.clienteId = clienteId;
     }
 
-    public String getVendaCodigo() {
-        return vendaCodigo;
+    public String getClienteNome() {
+        return clienteNome;
+    }
+    public void setClienteNome(String clienteNome) {
+        this.clienteNome = clienteNome;
     }
 
-    public void setVendaCodigo(String vendaCodigo) {
-        this.vendaCodigo = vendaCodigo;
+    public Long getProdutoId() {
+        return produtoId;
+    }
+    public void setProdutoId(Long produtoId) {
+        this.produtoId = produtoId;
     }
 
-    public LocalDateTime getVendaData() {
-        return vendaData;
+    public String getProdutoNome() {
+        return produtoNome;
+    }
+    public void setProdutoNome(String produtoNome) {
+        this.produtoNome = produtoNome;
     }
 
-    public void setVendaData(LocalDateTime vendaData) {
-        this.vendaData = vendaData;
+    public Integer getQuantidade() {
+        return quantidade;
+    }
+    public void setQuantidade(Integer quantidade) {
+        this.quantidade = quantidade;
     }
 
-    public Long getCliId() {
-        return cliId;
+    public BigDecimal getValorTotal() {
+        return valorTotal;
+    }
+    public void setValorTotal(BigDecimal valorTotal) {
+        this.valorTotal = valorTotal;
     }
 
-    public void setCliId(Long cliId) {
-        this.cliId = cliId;
+    public LocalDateTime getDataVenda() {
+        return dataVenda;
+    }
+    public void setDataVenda(LocalDateTime dataVenda) {
+        this.dataVenda = dataVenda;
     }
 
-    public Long getFpgId() {
-        return fpgId;
+    public String getTipoPagamento() {
+        return tipoPagamento;
     }
-
-    public void setFpgId(Long fpgId) {
-        this.fpgId = fpgId;
-    }
-
-    public BigDecimal getVendaValorTotal() {
-        return vendaValorTotal;
-    }
-
-    public void setVendaValorTotal(BigDecimal vendaValorTotal) {
-        this.vendaValorTotal = vendaValorTotal;
-    }
-
-    public List<CompraDto> getCompras() {
-        return compras;
-    }
-
-    public void setCompras(List<CompraDto> compras) {
-        this.compras = compras;
+    public void setTipoPagamento(String tipoPagamento) {
+        this.tipoPagamento = tipoPagamento;
     }
 }

@@ -15,15 +15,6 @@ public class Endereco implements Serializable {
     @Column(name = "END_ID")
     private Long endId;
 
-    @JsonIgnore
-    @ManyToOne
-    @JoinColumn(name = "END_CLI_ID")
-    private Cliente endCliente;
-
-    @JsonIgnore
-    @ManyToOne
-    @JoinColumn(name = "END_FOR_ID")
-    private Fornecedor endFornecedor;
 
     @NotBlank(message = "Rua é obrigatória")
     @Size(max = 150, message = "Rua deve ter no máximo 150 caracteres")
@@ -50,33 +41,27 @@ public class Endereco implements Serializable {
     @Column(name = "END_CEP", length = 10, nullable = false)
     private String endCep;
 
+    @ManyToOne
+    @JoinColumn(name = "cli_id")
+    private Cliente cliente;
+
+
     @NotBlank(message = "Estado é obrigatório")
-    @Size(max = 100, message = "Estado deve ter no máximo 100 caracteres")
-    @Column(name = "END_ESTADO", length = 100, nullable = false)
+    @Size(max = 2, message = "Estado deve ter no máximo 2 caracteres")
+    @Column(name = "END_ESTADO", length = 2, nullable = false)
     private String endEstado;
 
-    public Endereco() {
-    }
 
-    public Endereco(Long endId, Fornecedor endFornecedor, String endRua, String endNumero, String endBairro, String endCidade, String endCep, String endEstado) {
+    public Endereco(Long endId, String endRua, String endNumero,
+                    String endBairro, String endCidade, String endCep, Cliente cliente,
+                    String endEstado) {
         this.endId = endId;
-        this.endFornecedor = endFornecedor;
         this.endRua = endRua;
         this.endNumero = endNumero;
         this.endBairro = endBairro;
         this.endCidade = endCidade;
         this.endCep = endCep;
-        this.endEstado = endEstado;
-    }
-
-    public Endereco(Long endId, Cliente endCliente, String endRua, String endNumero, String endBairro, String endCidade, String endCep, String endEstado) {
-        this.endId = endId;
-        this.endCliente = endCliente;
-        this.endRua = endRua;
-        this.endNumero = endNumero;
-        this.endBairro = endBairro;
-        this.endCidade = endCidade;
-        this.endCep = endCep;
+        this.cliente = cliente;
         this.endEstado = endEstado;
     }
 
@@ -86,22 +71,6 @@ public class Endereco implements Serializable {
 
     public void setEndId(Long endId) {
         this.endId = endId;
-    }
-
-    public Cliente getEndCliente() {
-        return endCliente;
-    }
-
-    public void setEndCliente(Cliente endCliente) {
-        this.endCliente = endCliente;
-    }
-
-    public Fornecedor getEndFornecedor() {
-        return endFornecedor;
-    }
-
-    public void setEndFornecedor(Fornecedor endFornecedor) {
-        this.endFornecedor = endFornecedor;
     }
 
     public String getEndRua() {
@@ -142,6 +111,14 @@ public class Endereco implements Serializable {
 
     public void setEndCep(String endCep) {
         this.endCep = endCep;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 
     public String getEndEstado() {

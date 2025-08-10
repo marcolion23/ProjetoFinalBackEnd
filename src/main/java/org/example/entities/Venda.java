@@ -3,108 +3,110 @@ package org.example.entities;
 import javax.persistence.*;
 import javax.validation.constraints.Digits;
 import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
-public class Venda {
+@Table(name = "venda")
+public class Venda implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "VENDA_ID")
-    private Long vendaId;
+    private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "VENDA_CLIENTE_ID", nullable = false)
-    private Cliente cliente;
+    // Relacionamento com cliente
+    @NotNull
+    @Column(name = "cliente_id")
+    private Long clienteId;
 
-    @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL)
-    private List<Compra> compras;
+    @Column(name = "cliente_nome")
+    private String clienteNome;
 
-    @NotNull(message = "O valor total da venda é obrigatório.")
-    @Digits(integer = 10, fraction = 2, message = "O valor total deve ter no máximo 10 dígitos inteiros e 2 casas decimais.")
-    @Column(name = "VENDA_VALOR_TOTAL", nullable = false, precision = 12, scale = 2)
-    private BigDecimal vendaValorTotal;
+    // Relacionamento com produto
+    @Column(name = "produto_id")
+    private Long produtoId;
 
-    @ManyToOne
-    @JoinColumn(name = "VENDA_FORMA_PAGAMENTO_ID", nullable = false)
-    private FormaPagamento formaPagamento;
+    @Column(name = "produto_nome")
+    private String produtoNome;
 
-    @Column(name = "VENDA_CODIGO", nullable = false, length = 6)
-    @Size(min = 6, max = 6, message = "O código da venda deve ter exatamente 6 caracteres")
-    private String vendaCodigo;
+    @Column(name = "quantidade")
+    private Integer quantidade;
 
-    @Column(name = "VENDA_DATA", nullable = false)
-    private LocalDateTime vendaData;
+    @NotNull
+    @Digits(integer = 10, fraction = 2)
+    @Column(name = "valor_total", precision = 10, scale = 2)
+    private BigDecimal valorTotal;
 
-    public Venda() {
+    @Column(name = "data_venda")
+    private LocalDateTime dataVenda;
+
+    @Column(name = "tipo_pagamento")
+    private String tipoPagamento;
+
+    public Venda() {}
+
+    // Getters e Setters
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Venda(Long vendaId, Cliente cliente, List<Compra> compras, BigDecimal vendaValorTotal, FormaPagamento formaPagamento, String vendaCodigo, LocalDateTime vendaData) {
-        this.vendaId = vendaId;
-        this.cliente = cliente;
-        this.compras = compras;
-        this.vendaValorTotal = vendaValorTotal;
-        this.formaPagamento = formaPagamento;
-        this.vendaCodigo = vendaCodigo;
-        this.vendaData = vendaData;
+    public Long getClienteId() {
+        return clienteId;
+    }
+    public void setClienteId(Long clienteId) {
+        this.clienteId = clienteId;
     }
 
-    public Long getVendaId() {
-        return vendaId;
+    public String getClienteNome() {
+        return clienteNome;
+    }
+    public void setClienteNome(String clienteNome) {
+        this.clienteNome = clienteNome;
     }
 
-    public void setVendaId(Long vendaId) {
-        this.vendaId = vendaId;
+    public Long getProdutoId() {
+        return produtoId;
+    }
+    public void setProdutoId(Long produtoId) {
+        this.produtoId = produtoId;
     }
 
-    public Cliente getCliente() {
-        return cliente;
+    public String getProdutoNome() {
+        return produtoNome;
+    }
+    public void setProdutoNome(String produtoNome) {
+        this.produtoNome = produtoNome;
     }
 
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
+    public Integer getQuantidade() {
+        return quantidade;
+    }
+    public void setQuantidade(Integer quantidade) {
+        this.quantidade = quantidade;
     }
 
-    public List<Compra> getCompras() {
-        return compras;
+    public BigDecimal getValorTotal() {
+        return valorTotal;
+    }
+    public void setValorTotal(BigDecimal valorTotal) {
+        this.valorTotal = valorTotal;
     }
 
-    public void setCompras(List<Compra> compras) {
-        this.compras = compras;
+    public LocalDateTime getDataVenda() {
+        return dataVenda;
+    }
+    public void setDataVenda(LocalDateTime dataVenda) {
+        this.dataVenda = dataVenda;
     }
 
-    public BigDecimal getVendaValorTotal() {
-        return vendaValorTotal;
+    public String getTipoPagamento() {
+        return tipoPagamento;
     }
-
-    public void setVendaValorTotal(BigDecimal vendaValorTotal) {
-        this.vendaValorTotal = vendaValorTotal;
-    }
-
-    public FormaPagamento getFormaPagamento() {
-        return formaPagamento;
-    }
-
-    public void setFormaPagamento(FormaPagamento formaPagamento) {
-        this.formaPagamento = formaPagamento;
-    }
-
-    public String getVendaCodigo() {
-        return vendaCodigo;
-    }
-
-    public void setVendaCodigo(String vendaCodigo) {
-        this.vendaCodigo = vendaCodigo;
-    }
-
-    public LocalDateTime getVendaData() {
-        return vendaData;
-    }
-
-    public void setVendaData(LocalDateTime vendaData) {
-        this.vendaData = vendaData;
+    public void setTipoPagamento(String tipoPagamento) {
+        this.tipoPagamento = tipoPagamento;
     }
 }

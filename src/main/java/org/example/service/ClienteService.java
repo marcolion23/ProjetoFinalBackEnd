@@ -50,7 +50,8 @@ public class ClienteService {
             Cliente entity = findById(id);
 
             // Validação simples para cidade "Outra Cidade"
-            if ("Outra Cidade".equalsIgnoreCase(objDto.getCliCidade()) && (objDto.getCliCidade() == null || objDto.getCliCidade().trim().isEmpty())) {
+            if ("Outra Cidade".equalsIgnoreCase(objDto.getCliCidade()) &&
+                    (objDto.getCliCidade() == null || objDto.getCliCidade().trim().isEmpty())) {
                 throw new IllegalArgumentException("Nome da outra cidade deve ser informado.");
             }
 
@@ -104,14 +105,15 @@ public class ClienteService {
                 objDto.getCliCpf(),
                 objDto.getCliDataNascimento()
         );
+
         Endereco endereco = new Endereco(
                 null,
-                cliente,
                 objDto.getCliRua(),
                 objDto.getCliNumero(),
                 objDto.getCliBairro(),
                 objDto.getCliCidade(),
                 objDto.getCliCep(),
+                cliente,
                 objDto.getCliEstado()
         );
 

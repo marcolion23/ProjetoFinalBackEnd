@@ -78,6 +78,28 @@ public class Produto implements Serializable {
     @Transient
     private String proPrecoVendaFormatado;
 
+
+    public Produto(Long proId, String proNome, String proDescricao,
+                   BigDecimal proPrecoCusto, BigDecimal proPrecoVenda,
+                   Integer proQuantidadeEstoque, String proCategoria, String proCodigoBarras,
+                   String proMarca, LocalDateTime proDataCadastro, Fornecedor forId, String proMarcaPersonalizada,
+                   String proPrecoCustoFormatado, String proPrecoVendaFormatado) {
+        this.proId = proId;
+        this.proNome = proNome;
+        this.proDescricao = proDescricao;
+        this.proPrecoCusto = proPrecoCusto;
+        this.proPrecoVenda = proPrecoVenda;
+        this.proQuantidadeEstoque = proQuantidadeEstoque;
+        this.proCategoria = proCategoria;
+        this.proCodigoBarras = proCodigoBarras;
+        this.proMarca = proMarca;
+        this.proDataCadastro = proDataCadastro;
+        this.forId = forId;
+        this.proMarcaPersonalizada = proMarcaPersonalizada;
+        this.proPrecoCustoFormatado = proPrecoCustoFormatado;
+        this.proPrecoVendaFormatado = proPrecoVendaFormatado;
+    }
+
     public Long getProId() {
         return proId;
     }

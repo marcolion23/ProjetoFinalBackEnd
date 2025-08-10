@@ -1,10 +1,10 @@
 package org.example.service;
 
-import org.example.dto.CompraDto;
 import org.example.dto.VendaDto;
-import org.example.entities.*;
+import org.example.entities.Cliente;
+import org.example.entities.Produto;
+import org.example.entities.Venda;
 import org.example.repositories.ClienteRepository;
-import org.example.repositories.FormaPagamentoRepository;
 import org.example.repositories.ProdutoRepository;
 import org.example.repositories.VendaRepository;
 import org.example.service.exeption.ResourceNotFoundException;
@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,13 +20,10 @@ import java.util.stream.Collectors;
 public class VendaService {
 
     @Autowired
-    private VendaRepository repository;
+    private VendaRepository vendaRepository;
 
     @Autowired
     private ClienteRepository clienteRepository;
-
-    @Autowired
-    private FormaPagamentoRepository formaPagamentoRepository;
 
     @Autowired
     private ProdutoRepository produtoRepository;
@@ -34,86 +31,90 @@ public class VendaService {
     @Autowired
     private ProdutoService produtoService;
 
-    public List<VendaDto> getAll(){
-        return repository.findAll()
+    /**
+     * Lista todas as vendas em DTO.
+     */
+    public List<VendaDto> getAll() {
+        return vendaRepository.findAll()
                 .stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public VendaDto findDTOById(Long id){
-        Venda venda = repository.findById(id)
+    /**
+     * Busca uma venda pelo ID e retorna em DTO.
+     */
+    public VendaDto findDTOById(Long id) {
+        Venda venda = vendaRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
         return toDTO(venda);
     }
 
+    /**
+     * Insere uma nova venda.
+     */
     public Venda insert(VendaDto dto) {
+        // Valida cliente
+        Cliente cliente = clienteRepository.findById(dto.getClienteId())
+                .orElseThrow(() -> new ResourceNotFoundException(dto.getClienteId()));
+
+        // Valida produto
+        Produto produto = produtoRepository.findById(dto.getProdutoId())
+                .orElseThrow(() -> new ResourceNotFoundException(dto.getProdutoId()));
+
+        // Reduz estoque do produto
+        produtoService.reduzirEstoque(produto.getProId(), dto.getQuantidade());
+
+        // Calcula valor total
+        BigDecimal valorTotal = produto.getProPrecoVenda()
+                .multiply(BigDecimal.valueOf(dto.getQuantidade()));
+
+        // Monta entidade Venda
         Venda venda = new Venda();
+        venda.setClienteId(cliente.getCliId());
+        venda.setClienteNome(cliente.getCliNome());
+        venda.setProdutoId(produto.getProId());
+        venda.setProdutoNome(produto.getProNome());
+        venda.setQuantidade(dto.getQuantidade());
+        venda.setValorTotal(valorTotal);
+        venda.setDataVenda(LocalDateTime.now());
+        venda.setTipoPagamento(dto.getTipoPagamento());
 
-        Cliente cliente = clienteRepository.findById(dto.getCliId())
-                .orElseThrow(() -> new ResourceNotFoundException(dto.getCliId()));
-
-        FormaPagamento formaPagamento = formaPagamentoRepository.findById(dto.getFpgId())
-                .orElseThrow(() -> new ResourceNotFoundException(dto.getFpgId()));
-
-        venda.setCliente(cliente);
-        venda.setFormaPagamento(formaPagamento);
-        venda.setVendaCodigo(dto.getVendaCodigo());
-        venda.setVendaId(dto.getVendaId());
-        venda.setVendaData(dto.getVendaData());
-
-        List<Compra> compras = new ArrayList<>();
-        BigDecimal total = BigDecimal.ZERO;
-
-        for (CompraDto compraDTO : dto.getCompras()) {
-            Produto produto = produtoRepository.findById(compraDTO.getProId())
-                    .orElseThrow(() -> new ResourceNotFoundException(compraDTO.getProId()));
-
-            produtoService.reduzirEstoque(produto.getProId(), compraDTO.getCompraQuantidade());
-
-            Compra compra = new Compra();
-            compra.setProduto(produto);
-            compra.setCompraQuantidade(compraDTO.getCompraQuantidade());
-            compra.setCompraPrecoVenda(compraDTO.getCompraPrecoVenda());
-            compra.setVenda(venda);
-
-            BigDecimal subtotal = compraDTO.getCompraPrecoVenda()
-                    .multiply(BigDecimal.valueOf(compraDTO.getCompraQuantidade()));
-            total = total.add(subtotal);
-
-            compras.add(compra);
-        }
-
-        venda.setCompras(compras);
-        venda.setVendaValorTotal(total);
-
-        return repository.save(venda);
-
+        return vendaRepository.save(venda);
     }
 
-    public VendaDto toDTO(Venda venda){
+    /**
+     * Converte Venda -> VendaDto.
+     */
+    public VendaDto toDTO(Venda venda) {
         VendaDto dto = new VendaDto();
-
-        dto.setVendaId(venda.getVendaId());
-        dto.setVendaCodigo(venda.getVendaCodigo());
-        dto.setVendaData(venda.getVendaData());
-        dto.setCliId(venda.getCliente().getCliId());
-        dto.setFpgId(venda.getFormaPagamento().getFpgId());
-        dto.setVendaValorTotal(venda.getVendaValorTotal());
-
-        List<CompraDto> comprasDTO = venda.getCompras()
-                .stream()
-                .map(compra -> {
-                    CompraDto compraDto = new CompraDto();
-                    compraDto.setProId(compra.getProduto().getProId());
-                    compraDto.setCompraQuantidade(compra.getCompraQuantidade());
-                    compraDto.setCompraPrecoVenda(compra.getCompraPrecoVenda());
-                    return compraDto;
-                })
-                .collect(Collectors.toList());
-
-        dto.setCompras(comprasDTO);
-
+        dto.setId(venda.getId());
+        dto.setClienteId(venda.getClienteId());
+        dto.setClienteNome(venda.getClienteNome());
+        dto.setProdutoId(venda.getProdutoId());
+        dto.setProdutoNome(venda.getProdutoNome());
+        dto.setQuantidade(venda.getQuantidade());
+        dto.setValorTotal(venda.getValorTotal());
+        dto.setDataVenda(venda.getDataVenda());
+        dto.setTipoPagamento(venda.getTipoPagamento());
         return dto;
+    }
+
+    /**
+     * Converte VendaDto -> Venda.
+     * (Usado se precisar manipular entidade antes de salvar)
+     */
+    public Venda fromDTO(VendaDto dto) {
+        Venda venda = new Venda();
+        venda.setId(dto.getId());
+        venda.setClienteId(dto.getClienteId());
+        venda.setClienteNome(dto.getClienteNome());
+        venda.setProdutoId(dto.getProdutoId());
+        venda.setProdutoNome(dto.getProdutoNome());
+        venda.setQuantidade(dto.getQuantidade());
+        venda.setValorTotal(dto.getValorTotal());
+        venda.setDataVenda(dto.getDataVenda());
+        venda.setTipoPagamento(dto.getTipoPagamento());
+        return venda;
     }
 }

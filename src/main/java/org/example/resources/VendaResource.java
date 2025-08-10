@@ -23,12 +23,12 @@ public class VendaResource {
     public ResponseEntity<VendaDto> insert(@Valid @RequestBody VendaDto dto) {
         Venda novaVenda = service.insert(dto);
         VendaDto responseDTO = service.toDTO(novaVenda);
-        URI uri = URI.create("/vendas/" + novaVenda.getVendaId());
+        URI uri = URI.create("/vendas/" + novaVenda.getId()); // ajustado para getId()
         return ResponseEntity.created(uri).body(responseDTO);
     }
 
     @GetMapping
-    public ResponseEntity<List<VendaDto>> findAll(){
+    public ResponseEntity<List<VendaDto>> findAll() {
         List<VendaDto> list = service.getAll();
         return ResponseEntity.ok(list);
     }
